@@ -1,4 +1,4 @@
-# Flet Stacked v2.0.0
+# Flet Stacked v2.0.1
 
 `Stacked` is a custom Flet control for managing multiple routes with smooth, animated transitions. Navigate by key or index, walk route order (`go_next`/`go_prev`), or use browser-style history (`go_back`/`go_forward`). Routes can be plain controls or lazy factories, navigation can be vetoed by async guards, and transitions can differ by direction — all backed by `ft.AnimatedSwitcher`.
 
