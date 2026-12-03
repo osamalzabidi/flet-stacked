@@ -1,7 +1,7 @@
 [project]
 name = "flet-stacked"
-version = "1.2.0"
-description = "a custom Flet control for managing multiple pages with smooth animations."
+version = "2.0.1"
+description = "A custom Flet control for managing multiple routes with smooth, animated transitions."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -9,16 +9,16 @@ license-files = ["LICENSE"]
 authors = [
     { name = "Osama Mohammed", email = "osamalzabidi@gmail.com" }
 ]
-
 keywords = [
     "flet",
-    "toolkit",
-    "tools",
-    "route",
-    "pages",
-    "navigation"
+    "flet-control",
+    "routing",
+    "navigation",
+    "router",
+    "animated-switcher",
+    "history",
+    "transitions",
 ]
-
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -26,19 +26,39 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+    "Framework :: Flet",
+    "Topic :: Software Development :: User Interfaces",
+    "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
 dependencies = [
     "flet>=1.1",
-    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
 ]
 
 [project.urls]
-Homepage = "https://github.com/osamalzabidi/flet-3d"
-Repository = "https://github.com/osamalzabidi/flet-3d"
-Issues = "https://github.com/osamalzabidi/flet-3d/issues"
+Homepage = "https://github.com/osamalzabidi/flet-stacked"
+Repository = "https://github.com/osamalzabidi/flet-stacked"
+Issues = "https://github.com/osamalzabidi/flet-stacked/issues"
+Changelog = "https://github.com/osamalzabidi/flet-stacked/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["flet_stacked*"]
+
+[tool.setuptools.package-data]
+flet_stacked = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
 
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
