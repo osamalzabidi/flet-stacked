@@ -1,10 +1,15 @@
-[tool.poetry]
+[project]
 name = "flet-stacked"
 version = "1.2.0"
 description = "a custom Flet control for managing multiple pages with smooth animations."
-authors = ["Osama Mohammed <osamalzabidi@gmail.com>"]
 readme = "README.md"
-license = "MIT"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Osama Mohammed", email = "osamalzabidi@gmail.com" }
+]
+
 keywords = [
     "flet",
     "toolkit",
@@ -13,14 +18,27 @@ keywords = [
     "pages",
     "navigation"
 ]
-packages = [{ include = "flet_stacked", from = "src" }]
 
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.8,<4.0"
-flet = ">=0.25.2,<=0.28.3"
+dependencies = [
+    "flet>=1.1",
+    "numpy>=1.26.0",
+]
 
+[project.urls]
+Homepage = "https://github.com/osamalzabidi/flet-3d"
+Repository = "https://github.com/osamalzabidi/flet-3d"
+Issues = "https://github.com/osamalzabidi/flet-3d/issues"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"

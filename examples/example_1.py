@@ -1,4 +1,7 @@
+from typing import cast
+
 import flet as ft
+
 from flet_stacked import Stacked
 
 
@@ -11,13 +14,15 @@ def main(page: ft.Page):
     page.window.width = page.window.height = 600
 
     routes = {
-        "home": ft.Text("Home Page", size=30),
-        "about": ft.Text("About Page", size=30),
-        "contact": ft.Text("Contact Page", size=30),
+        "home": ft.Text(value="Home Page", size=30),
+        "about": ft.Text(value="About Page", size=30),
+        "contact": ft.Text(value="Contact Page", size=30),
     }
 
     stacked = Stacked(
-        routes, index="home", on_route_change=lambda route: print("Route: ", route)
+        routes=cast(dict[str, ft.Control], routes),
+        index="home",
+        on_route_change=lambda route: print("Route: ", route),
     )
 
     def go_to_about(e):
@@ -33,9 +38,9 @@ def main(page: ft.Page):
         stacked,
         ft.Row(
             [
-                ft.ElevatedButton("Go to About", on_click=go_to_about),
-                ft.ElevatedButton("Next", on_click=next_page),
-                ft.ElevatedButton("Previous", on_click=prev_page),
+                ft.Button(content="Go to About", on_click=go_to_about),
+                ft.Button(content="Next", on_click=next_page),
+                ft.Button(content="Previous", on_click=prev_page),
             ],
             alignment=ft.MainAxisAlignment.CENTER,
         ),
@@ -43,4 +48,4 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    ft.app(target=main)
+    ft.run(main)
